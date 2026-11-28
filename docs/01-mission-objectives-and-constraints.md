@@ -4,7 +4,7 @@
 
 ### 1.1 Purpose
 
-This document defines the mission statement, mission objectives, and mission constraints for the Sun Tracker PCB project. It records the first step of the Space Mission Analysis and Design (SMAD) process [R1] as applied to this project. All requirements developed in subsequent project documents are derived from, and evaluated against, the objectives and constraints established here.
+This document defines the mission statement, objectives, and constraints for the Sun Tracker PCB project. It records the first step of the Space Mission Analysis and Design (SMAD) process [R1], as summarized in [R2], applied to this project. All requirements developed in subsequent project documents are derived from, and evaluated against, the objectives and constraints established here.
 
 ### 1.2 Scope
 
@@ -18,7 +18,7 @@ This document is the first of eight project documents, listed in Table 1-1. Each
 
 *Table 1-1. Project document set*
 
-| No. | Document | SMAD activity |
+| No. | Document | Corresponding activity |
 |---|---|---|
 | 1 | Mission Objectives and Constraints (this document) | Define objectives and constraints |
 | 2 | Concept of Operations | Define the mission concept |
@@ -52,7 +52,7 @@ The mission statement is a broad statement of the goals and rationale for carryi
 
 ## 4 Mission Objectives
 
-Following [R1], the mission objectives are divided into a primary objective and secondary objectives. The primary objective is the reason the mission exists. Secondary objectives are additional goals pursued without compromising the primary objective.
+Following [R1], as summarized in [R2], the mission objectives are divided into a primary objective and secondary objectives. The primary objective is the reason the mission exists. Secondary objectives are additional goals pursued without compromising the primary objective.
 
 ### 4.1 Primary Objective
 
@@ -76,7 +76,7 @@ The use of AVR assembly is fixed by constraint C4 (Section 5.3) and is not subje
 
 ### 4.4 Measures of Effectiveness
 
-A measure of effectiveness (MOE) quantifies how well the system meets a mission objective [R2]. Table 4-1 defines one MOE for each objective.
+A measure of effectiveness (MOE) is a quantity or test that indicates how well the mission meets an objective [R2]. Objectives O2 to O4 concern the developer's capability, so their MOEs are assessed on the developer and the project record rather than on the system. Table 4-1 defines one MOE for each objective.
 
 *Table 4-1. Measures of effectiveness*
 
@@ -84,7 +84,7 @@ A measure of effectiveness (MOE) quantifies how well the system meets a mission 
 |---|---|
 | O1 | The tracker, operating on the custom PCB, follows the Sun outdoors without operator intervention. A breadboard implementation does not satisfy this measure. |
 | O2 | The developer can explain the function of every routine in the flight program. |
-| O3 | The developer designs, fabricates, and brings up the PCB, and records every correction the board required. |
+| O3 | The developer designs the PCB, has it fabricated, assembles and brings it up, and records every correction the board required. |
 | O4 | All eight project documents listed in Table 1-1 are completed, and every requirement traces to an objective or constraint in this document. |
 
 Quantitative pass/fail limits for O1, including test duration, environmental conditions, and pointing accuracy, are established in the Requirements and Traceability Matrix (Document 3).
@@ -97,10 +97,10 @@ Constraints are limitations imposed on the system designer by cost, schedule, an
 
 | ID | Constraint | Category | Source |
 |---|---|---|---|
-| C1 | Total project cost of US$500 or less | Cost | Developer |
-| C2 | Project complete by 15 April 2027 | Schedule | Developer |
-| C3 | ATmega32 microcontroller | Development | EECE 340 Homework 6 [R4], Part A |
-| C4 | Flight program written in AVR assembly | Development | EECE 340 Homework 6 [R4], Part B |
+| C1 | Total project cost of US$500 or less | Cost | Customer |
+| C2 | Project complete by 15 April 2027 | Schedule | Customer |
+| C3 | ATmega32 microcontroller | Development | EECE 340 Homework 6 [R4], Part A; retained by customer for PCB |
+| C4 | Flight program written in AVR assembly | Development | EECE 340 Homework 6 [R4], Part B; retained by customer for PCB |
 | C5 | Homework deliverables: Part B due 30 November 2026; Part C due 4 December 2026 | Schedule | EECE 340 Homework 6 [R4], Parts B and C |
 
 ### 5.1 Cost Constraint
@@ -119,11 +119,11 @@ Constraints are limitations imposed on the system designer by cost, schedule, an
 
 **C4.** The flight program must be written in AVR assembly.
 
-Constraints C3 and C4 are imposed by the course through EECE 340 Homework 6 [R4] and are retained for the PCB. No political or interface constraints have been identified.
+Constraints C3 and C4 originate in EECE 340 Homework 6 [R4]; the customer retains them for the PCB. No political or interface constraints have been identified.
 
 ### 5.4 Items Not Designated as Constraints
 
-The items in Table 5-2 were considered and are not designated as constraints. They remain open to trade and are decided in the documents shown.
+The items in Table 5-2 were considered and are not designated as constraints. They remain open to trade; the disposition of each is shown.
 
 *Table 5-2. Items not designated as constraints*
 
@@ -133,11 +133,11 @@ The items in Table 5-2 were considered and are not designated as constraints. Th
 | Two-layer board construction | Requirements and Traceability Matrix; Trade Studies |
 | Homework 6 minimum hardware set | Applies to the homework only; only C3 and C4 carry over to the PCB |
 
-## 6 Customer, User and Stakeholders
+## 6 Customer, User, and Stakeholders
 
 SMAD's first step toward a requirements baseline is to identify the customer and the user of the system, who may be different parties [R2]. For this project the customer and the user are the same. Table 6-1 lists the customer, the user, and the other stakeholders.
 
-*Table 6-1. Customer, user and stakeholders*
+*Table 6-1. Customer, user, and stakeholders*
 
 | Party | Role |
 |---|---|
@@ -196,12 +196,12 @@ classDiagram
     }
     class MissionLimits {
         <<constraint>>
-        +500 USD max
+        +US$500 max
         +complete by 2027-04-15
     }
     Developer --> SunTracker : designs, builds, operates
-    EECE340Instructor ..> SunTracker : imposes ATmega32 and assembly
-    SchematicReviewer ..> SunTracker : reviews before layout
+    EECE340Instructor ..> SunTracker : imposes ATmega32, assembly, Part B/C deadlines
+    SchematicReviewer --> SunTracker : reviews schematic before layout
     Sun --> SunTracker : light input
     MissionLimits ..> SunTracker : limits cost and schedule
 ```
@@ -222,7 +222,7 @@ sequenceDiagram
     Developer->>Breadboard: wire and run assembly
     Breadboard-->>Developer: tracks a flashlight
     Developer->>Board: design, order, assemble, bring up (spring 2027)
-    alt behind schedule or near 500 USD
+    alt behind schedule or near US$500
         Developer->>Developer: withdraw documentation refinement (O4), then PCB refinement (O3)
         Developer->>Board: keep PCB tracking functional (O1), assembly program (C4)
     end
@@ -250,9 +250,10 @@ sequenceDiagram
 | Term | Definition |
 |---|---|
 | Constraint | A limitation imposed on the system designer by cost, schedule, or implementation techniques [R2]. |
-| Customer | The party for whom the system is developed [R2]. |
-| Measure of effectiveness | A quantity that shows how well the system meets a mission objective [R2]. |
+| Customer | The party for whom the system is developed. |
+| Flight program | The AVR assembly program executed by the tracker's ATmega32. |
+| Measure of effectiveness | A quantity or test that indicates how well the mission meets an objective [R2]. |
 | Primary objective | The objective that is the reason the mission exists. |
 | Secondary objective | An additional goal pursued without compromising the primary objective. |
-| Stakeholder | A party with an interest in, or influence over, the project that is neither customer nor user. |
-| User | The party that operates or uses the system [R2]. |
+| Stakeholder | A party with an interest in, or influence over, the project. In this document the term refers to stakeholders other than the customer and user. |
+| User | The party that operates or uses the system. |

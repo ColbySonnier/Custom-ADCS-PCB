@@ -229,6 +229,7 @@ Decided by Colby on 2026-11-28, after the first version was written and reviewed
 | **C3 and C4** | Both in the **Development** category |
 | **Stakeholders** | Section renamed "Customer, User and Stakeholders" |
 | **Context diagram** | `Colby` renamed `Developer`; `Budget` renamed `MissionLimits` |
+| **Second review fixes** | MOE definition covers developer-assessed MOEs; [R1] always cited "as summarized in [R2]"; reviewer arrow made solid and instructor arrow lists the Part B/C deadlines; O3 says the board is fabricated by others; C1 and C2 sourced to the customer; currency written US$500 throughout |
 
 ---
 
