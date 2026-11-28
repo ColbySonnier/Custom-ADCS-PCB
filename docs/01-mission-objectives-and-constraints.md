@@ -26,9 +26,11 @@ Following SMAD, there is **one primary** objective and several **secondary** one
 | # | Type | Objective | MOE |
 |---|---|---|---|
 | **O1** | Primary | Build a **complete, functional system** and learn to build useful things | The finished tracker follows the sun **outdoors with no help** |
-| **O2** | Secondary | Improve at **AVR assembly** | The flight program is **AVR assembly**, and Colby can explain every routine |
+| **O2** | Secondary | Improve at **AVR assembly** | Colby can **explain every routine** in the flight program |
 | **O3** | Secondary | Learn **PCB design** | Colby designs and brings up the board, and **writes down every fix** it needed |
 | **O4** | Secondary | Learn **systems engineering** | All 8 SMAD documents exist, and **every requirement traces** to an objective or constraint |
+
+**The language is fixed, not ranked.** Constraint **C4** requires AVR assembly, so the ranking does not change the language. O2 measures the skill gained, not the language choice.
 
 **Exact numbers come later.** Pointing error, slew time and light-angle range are requirements, set in document 3.
 
@@ -43,14 +45,14 @@ SMAD defines a constraint as a **limit imposed on the designer** by cost, schedu
 | **C1** | Total cost **$500 or less** | Cost | Colby |
 | **C2** | Finished by **15 April 2027** | Schedule | Colby |
 | **C3** | **ATmega32** microcontroller | Political (class rule) | EECE 340 Homework 6, Part A |
-| **C4** | Flight program in **AVR assembly** | Development | EECE 340 Homework 6; objective O2 |
+| **C4** | Flight program in **AVR assembly** | Development | EECE 340 Homework 6, Part B |
 | **C5** | Own assembly due **30 Nov 2026**; AI code comparison due **4 Dec 2026** | Schedule | EECE 340 Homework 6, Parts B and C |
 
 ### What is not a constraint
 
 | Item | Where it is decided |
 |---|---|
-| **KiCad** | Project plan (tool choice) |
+| **KiCad** | Requirements and trade studies |
 | **Two-layer board** | Requirements and trade studies |
 | **Homework 6 minimum hardware list** | Applies to the homework only; the board keeps just **C3** and **C4** |
 
@@ -58,12 +60,12 @@ SMAD defines a constraint as a **limit imposed on the designer** by cost, schedu
 
 ## Non-goals
 
-The project deliberately will **not** include:
+The project deliberately leaves these out:
 
-- **A second axis**
-- **Solar charging** or battery power management
-- **Flight-qualified parts** or space environment testing
-- **A wireless link** or ground software
+- **No second axis**
+- **No solar charging** or battery power management
+- **No flight-qualified parts** or space environment testing
+- **No wireless link** or ground software
 
 ---
 
