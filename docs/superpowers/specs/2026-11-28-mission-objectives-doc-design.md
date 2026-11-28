@@ -21,11 +21,11 @@
 
 ## Approaches considered
 
-| Option | Trade-off | Result |
-|---|---|---|
-| **A. Markdown in `docs/`** | GitHub shows changes between versions and renders diagrams; looks plainer printed | **Picked.** 8 documents will change until April |
-| B. Word file | Matches the project plan; GitHub can't show what changed | Not picked |
-| C. Markdown plus Word export | Two copies can drift apart | Not picked |
+| Option                       | Trade-off                                                                         | Result                                          |
+| ---------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **A. Markdown in** `docs/`   | GitHub shows changes between versions and renders diagrams; looks plainer printed | **Picked.** 8 documents will change until April |
+| B. Word file                 | Matches the project plan; GitHub can't show what changed                          | Not picked                                      |
+| C. Markdown plus Word export | Two copies can drift apart                                                        | Not picked                                      |
 
 ### How formal the documents are
 
@@ -213,6 +213,22 @@ sequenceDiagram
 
 - **Constraint definition:** R. G. Marsden, *Basic Steps in Designing a Space Mission*, ESA, 2002, which is based on Wertz and Larson, *SMAD*, 3rd ed. **Not checked against the book itself.**
 - **Homework rules:** EECE 340 Homework 6. **The file stays local and is not in the repo.**
+
+---
+
+## Changes after approval
+
+Decided by Colby on 2026-11-28, after the first version was written and reviewed:
+
+| Change | Decision |
+|---|---|
+| **Document style** | Formal program document: numbered sections, formal prose, captioned tables and figures. **No TL;DR or skim format.** |
+| **Document control** | No title block, document number, revision history or open-items list |
+| **O1 and the breadboard** | **Only the PCB counts.** A breadboard tracker does not meet O1 |
+| **O2 MOE** | Measures the skill only; C4 fixes the language, so the ranking doesn't apply to it |
+| **C3 and C4** | Both in the **Development** category |
+| **Stakeholders** | Section renamed "Customer, User and Stakeholders" |
+| **Context diagram** | `Colby` renamed `Developer`; `Budget` renamed `MissionLimits` |
 
 ---
 
