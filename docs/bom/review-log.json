@@ -1,0 +1,86 @@
+[
+ {
+  "id": "R-01",
+  "item": "L293DNE / TT motor",
+  "finding": "Start and stall current of about 0.75–0.9 A at the motor exceeds the 600 mA continuous rating; the 1.2 A peak is for 100 µs or less, and the datasheet lists no thermal shutdown. A held stall would overheat the chip. The driver drops 2.6 V typ, leaving the motor about 3.5–4.2 V, which is enough for a slow tracker.",
+  "severity": "Important",
+  "resolution": "Kept the L293D (named in Homework 6). Added Pololu #713 TB6612FNG carrier as a fallback. Build notes: parallel the L293D channels for about 1.2 A, and stop the motor if no encoder pulses arrive for about 200 ms. Close RSK-09 after a stall test."
+ },
+ {
+  "id": "R-02",
+  "item": "ATmega32A-PU",
+  "finding": "Factory fuses select 1 MHz internal RC and enable JTAG, which takes over PC2–PC5.",
+  "severity": "Important",
+  "resolution": "Build notes: set lfuse 0xE4 for 8 MHz internal RC; disable JTAG with hfuse 0xD9 or the JTD bit at start-up. Never select an external-clock setting."
+ },
+ {
+  "id": "R-03",
+  "item": "Photoresistor divider",
+  "finding": "With 10 kΩ, both dividers sit near 5 V in full sunlight, leaving only a few ADC counts of difference.",
+  "severity": "Important",
+  "resolution": "Added Stackpole CF14JT1K00 (1 kΩ) ×10 for outdoor use; keep 10 kΩ for indoor lamp tests."
+ },
+ {
+  "id": "R-04",
+  "item": "EE-SX1041 slotted switch",
+  "finding": "Electrically correct (about 23 mA LED current; output levels meet the ATmega32A input thresholds), but its short flat leads sit loose in a breadboard, and it must be mounted at the disc rim. Disc slot count is not published.",
+  "severity": "Important",
+  "resolution": "Added Adafruit #1608 Perma-Proto board to mount it beside the motor (soldering iron already owned). Build note: count the disc slots on arrival."
+ },
+ {
+  "id": "R-05",
+  "item": "Pololu programmer",
+  "finding": "USB cable not included.",
+  "severity": "Important",
+  "resolution": "Added Adafruit #592 USB A to Micro-B cable."
+ },
+ {
+  "id": "R-06",
+  "item": "Pololu programmer",
+  "finding": "ATmega32A not named on Pololu's supported list; expected to work as a standard megaAVR over STK500v2 with AVRDUDE.",
+  "severity": "Minor",
+  "resolution": "Build notes: use avrdude -c stk500v2 -p m32; keep the default slow ISP clock until fuses are set; leave the programmer's VCC output off."
+ },
+ {
+  "id": "R-07",
+  "item": "Motor rail capacitance",
+  "finding": "10 µF is light on the 6 V motor rail.",
+  "severity": "Minor",
+  "resolution": "Added Panasonic ECA-1EM101 (100 µF 25 V) ×2 at L293D VCC2; build note: a spare 100 nF across the motor terminals."
+ },
+ {
+  "id": "R-08",
+  "item": "AVCC filter",
+  "finding": "Datasheet recommends a low-pass filter (10 µH + 100 nF) on AVCC when the ADC is used.",
+  "severity": "Minor",
+  "resolution": "Not added for the breadboard; AVCC tied to VCC with 100 nF is adequate for comparing two photoresistors. Filter goes on the PCB (RSK-01)."
+ },
+ {
+  "id": "R-09",
+  "item": "10 kΩ resistors",
+  "finding": "RESET pull-up not counted.",
+  "severity": "Minor",
+  "resolution": "Purpose updated to 13 used; the 25 ordered cover it."
+ },
+ {
+  "id": "R-10",
+  "item": "EEA-FC1E100",
+  "finding": "DigiKey product page ID could not be confirmed; datasheet link is a series page.",
+  "severity": "Minor",
+  "resolution": "Buy link changed to a DigiKey search for the part number."
+ },
+ {
+  "id": "R-11",
+  "item": "Batteries",
+  "finding": "AA batteries not on the BOM.",
+  "severity": "Minor",
+  "resolution": "Noted: 4 AA batteries bought locally."
+ },
+ {
+  "id": "R-12",
+  "item": "EE-SX1041 price",
+  "finding": "Estimate checked against about $2.36 listed, with stock available.",
+  "severity": "Minor",
+  "resolution": "No change."
+ }
+]
