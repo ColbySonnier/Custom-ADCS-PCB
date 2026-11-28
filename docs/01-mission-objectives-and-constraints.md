@@ -27,7 +27,7 @@ This document is the first of eight project documents, listed in Table 1-1. Each
 | 5 | System Design and Interface Control | Define the baseline architecture |
 | 6 | Attitude Determination and Control Design and Budgets | Assess performance |
 | 7 | Verification Plan and Test Report | Verify requirements |
-| 8 | Project Plan | Plan the schedule |
+| 8 | Project Plan and Risk Register | Plan the schedule and manage risk |
 
 ## 2 Reference Documents
 
@@ -39,7 +39,7 @@ The documents in Table 2-1 are referenced in this document.
 |---|---|
 | [R1] | J. R. Wertz and W. J. Larson (eds.), *Space Mission Analysis and Design*, 3rd ed., Microcosm Press and Kluwer Academic Publishers, 1999. |
 | [R2] | R. G. Marsden, *Basic Steps in Designing a Space Mission: A Short Tutorial*, European Space Agency, Alpbach Summer School, 30 July 2002. |
-| [R3] | *Sun Tracker PCB: Project Plan*, Document 8 (`docs/08-project-plan.md`). |
+| [R3] | *Sun Tracker PCB: Project Plan and Risk Register*, Document 8 (`docs/08-project-plan.md`). |
 | [R4] | *EECE 340 Homework 6*, assignment, Fall 2026. Course material; not distributed with this repository. |
 
 The terminology for mission requirement categories in this document follows [R1] as summarized in [R2]. It has not yet been verified directly against [R1].
