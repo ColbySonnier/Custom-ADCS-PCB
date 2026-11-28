@@ -4,7 +4,8 @@
 
 ## TL;DR
 
-- **3 ranked objectives:** working system, then AVR assembly, then PCB design
+- **4 ranked objectives:** working system, then AVR assembly, then PCB design, then systems engineering
+- **Follows SMAD only:** SMAD's terms and structure, with no extra document-control conventions
 - **5 constraints:** $500, done by 4/15/2027, ATmega32, AVR assembly, homework deadlines
 - **Non-goals** stop the project growing, and an **out-of-scope list** names the SMAD steps that don't apply
 - **2 diagrams:** who and what touches the system, and the timeline to the finished tracker
@@ -26,6 +27,13 @@
 | B. Word file | Matches the project plan; GitHub can't show what changed | Not picked |
 | C. Markdown plus Word export | Two copies can drift apart | Not picked |
 
+### How formal the documents are
+
+| Option | Trade-off | Result |
+|---|---|---|
+| **SMAD only** | Lighter documents; uses SMAD's own terms and structure | **Picked by Colby** |
+| SMAD plus NASA SE Handbook | Adds document numbers, revision history, "shall" requirements, TBD lists and NASA review names; more work per document | Not picked |
+
 ---
 
 ## Sections of the finished document
@@ -33,11 +41,11 @@
 | # | Section | Content |
 |---|---|---|
 | 1 | **Mission statement** | Two or three sentences on what it is and why |
-| 2 | **Objectives** | O1 to O3, ranked, each with a success measure |
+| 2 | **Objectives** | One primary and three secondary objectives, ranked, each with a measure of effectiveness |
 | 3 | **Constraints** | C1 to C5, each with its SMAD category and source |
 | 4 | **Non-goals** | What the project deliberately won't do |
 | 5 | **Out of scope** | SMAD steps that don't apply to a bench tracker |
-| 6 | **Stakeholders** | Who owns, sets limits on, and reviews the project |
+| 6 | **Customer and user** | Who the project serves, who sets limits on it, and who reviews it |
 | 7 | **Diagrams** | Context diagram and mission timeline |
 | 8 | **Sources** | Where the constraint definition comes from |
 
@@ -45,9 +53,9 @@
 
 ## Mission statement (draft)
 
-> Build a complete, working single-axis sun tracker on a custom PCB, from breadboard to finished board, by **15 April 2027**. It works like a small satellite sun sensor and attitude control test bench. The project exists to learn how to build useful things, to improve at **AVR assembly**, and to learn **PCB design**.
+> Build a complete, working single-axis sun tracker on a custom PCB, from breadboard to finished board, by **15 April 2027**. It works like a small satellite sun sensor and attitude control test bench. The project exists to learn how to build useful things, to improve at **AVR assembly**, to learn **PCB design**, and to practice **systems engineering**.
 
-*My wording, built from your three goals.*
+*My wording, built from your four goals; approved by Colby.*
 
 ---
 
@@ -55,14 +63,18 @@
 
 **Ranking decided by Colby:** if two objectives conflict, the higher one wins.
 
-| # | Objective | Success measure |
-|---|---|---|
-| **O1** | Build a **complete, functional system** and learn to build useful things | The finished tracker follows the sun **outdoors with no help** |
-| **O2** | Improve at **AVR assembly** | The flight program is **AVR assembly**, and Colby can explain every routine |
-| **O3** | Learn **PCB design** | Colby designs and brings up the board, and **writes down every fix** it needed |
+SMAD splits objectives into **one primary** and **several secondary** objectives. Each gets a **measure of effectiveness (MOE)**: a number or test that shows how well the system meets it.
 
-- **Objectives are Colby's words; success measures are my proposals,** accepted without change.
-- **Numbering changed** from earlier drafts to match the ranking. Assembly is now O2 and PCB is O3.
+| # | Type | Objective | MOE |
+|---|---|---|---|
+| **O1** | Primary | Build a **complete, functional system** and learn to build useful things | The finished tracker follows the sun **outdoors with no help** |
+| **O2** | Secondary | Improve at **AVR assembly** | The flight program is **AVR assembly**, and Colby can explain every routine |
+| **O3** | Secondary | Learn **PCB design** | Colby designs and brings up the board, and **writes down every fix** it needed |
+| **O4** | Secondary | Learn **systems engineering** | All 8 SMAD documents exist, and **every requirement traces** to an objective or constraint |
+
+- **Objectives and ranking are Colby's.** The MOEs and the primary/secondary split are my proposals.
+- **Numbering follows the ranking.** Systems engineering is O4, the lowest priority.
+- **"Legit" means following SMAD:** its terms (MOE, constraint categories, customer and user) and its order of steps.
 - **Exact numbers wait for document 3.** Pointing error and slew time are requirements, not objectives.
 
 ---
@@ -88,7 +100,7 @@ SMAD treats a constraint as a **limit imposed on the designer** by cost, schedul
 
 ## Non-goals
 
-*My proposals, to stop the project growing.*
+*My proposals, approved by Colby.*
 
 - **No second axis**
 - **No solar charging** or battery power management
@@ -103,11 +115,13 @@ SMAD treats a constraint as a **limit imposed on the designer** by cost, schedul
 
 ---
 
-## Stakeholders
+## Customer and user
+
+SMAD's first step to a requirements baseline is to **name the customer and the user**, which may differ.
 
 | Who | Role |
 |---|---|
-| **Colby** | Owner, builder and operator |
+| **Colby** | Customer and user: owner, builder and operator |
 | **EECE 340 instructor** | Sets C3, C4 and C5 through Homework 6 |
 | **Schematic reviewer** | Reviews the schematic before layout; **not chosen yet** |
 
@@ -176,13 +190,14 @@ sequenceDiagram
     Breadboard-->>Colby: tracks a flashlight
     Colby->>Board: design, order, assemble, bring up (spring 2027)
     alt late or over 500 USD
-        Colby->>Board: cut PCB polish first (O3), keep tracking working (O1)
+        Colby->>Colby: cut document polish first (O4), then PCB polish (O3)
+        Colby->>Board: keep tracking working (O1) and code in assembly (O2)
     end
     Sun->>Board: light input outdoors
     Board-->>Colby: tracks the sun with no help (by 2027-04-15)
 ```
 
-*The failure branch is my reading of your ranking.*
+*The failure branch follows Colby's ranking: the lowest objectives are cut first.*
 
 ### Skipped diagrams
 
