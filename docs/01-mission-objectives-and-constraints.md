@@ -8,7 +8,7 @@ This document defines the mission statement, objectives, and constraints for the
 
 ### 1.2 Scope
 
-The Sun Tracker PCB project develops a single-axis sun-tracking platform controlled by an ATmega32 microcontroller. The platform senses the brightest light source with two photoresistors and drives a DC gear motor to point toward it. In this respect it serves as a terrestrial analog of a spacecraft sun sensor and attitude control loop.
+The Sun Tracker PCB project develops a single-axis sun-tracking platform controlled by an ATmega32 microcontroller. The platform senses the brightest light source with two photoresistors and drives a DC gear motor to point toward it. It applies the sun-sensing and attitude control principles used on small satellites at bench scale.
 
 Development proceeds from a breadboard prototype, produced in connection with EECE 340 Homework 6 [R4], to a custom printed circuit board (PCB). This document addresses the mission level only. Quantitative performance requirements, design trades, and verification are addressed in the later documents listed in Section 1.3.
 
@@ -48,7 +48,7 @@ The terminology for mission requirement categories in this document follows [R1]
 
 The mission statement is a broad statement of the goals and rationale for carrying out the mission [R2]. The mission statement for this project is as follows.
 
-> Build a complete, working single-axis sun tracker on a custom PCB, from breadboard to finished board, by 15 April 2027. It works like a small satellite sun sensor and attitude control test bench. The project exists to learn how to build useful things, to improve at AVR assembly, to learn PCB design, and to practice systems engineering.
+> The mission is to develop a complete, working single-axis sun tracker on a custom PCB, progressing from breadboard prototype to finished board, by 15 April 2027. The tracker is a bench-level test platform for sun sensing and single-axis attitude control. The mission exists to develop the ability to build useful engineered systems and to build proficiency in AVR assembly, PCB design, and systems engineering.
 
 ## 4 Mission Objectives
 
