@@ -1,5 +1,7 @@
 # Design: Project Plan and Risk Register (document 8)
 
+> **Superseded.** Colby chose to make document 8 **only a Gantt chart**. The phases, gates and dates below carried into that chart; the effort budget, cost budget, risk register and other sections were dropped.
+
 **This plans document 8 of the SMAD set**, written second. It will be one formal Markdown file, `docs/08-project-plan.md`, that **replaces** the Word plan `Sun_Tracker_PCB_Project_Plan.docx`.
 
 ## Summary
