@@ -202,7 +202,7 @@ classDiagram
         +complete by 2027-04-15
     }
     Developer --> SunTracker : designs, builds, operates
-    EECE340Instructor ..> SunTracker : imposes ATmega32, assembly, Part B/C deadlines, witnesses demonstration
+    EECE340Instructor ..> SunTracker : sets constraints, witnesses demo
     SchematicReviewer --> SunTracker : reviews schematic before layout
     LightSource --> SunTracker : light input
     MissionLimits ..> SunTracker : limits cost and schedule

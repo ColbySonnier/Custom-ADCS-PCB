@@ -228,20 +228,15 @@ The names below match Tables 4-1 and 6-1.
 *Q: What modes can the tracker be in, and what makes it switch?* Check that every transition matches Table 6-1.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> PowerOn : power applied
-    PowerOn --> Ready : init done, zero and threshold set
-    Ready --> Tracking : light present
-    Tracking --> Ready : light lost
-    Tracking --> Fault : no encoder pulse for 200 ms while driving
-    Ready --> EStop : e-stop pressed
-    Tracking --> EStop : e-stop pressed
-    Fault --> EStop : e-stop pressed
-    PowerOn --> EStop : e-stop pressed
-    Fault --> PowerOn : reset
-    EStop --> PowerOn : reset
-    Ready --> PowerOn : reset
-    Tracking --> PowerOn : reset
+flowchart TD
+    Start(( )) -- power applied --> PowerOn
+    subgraph Operating["Operating"]
+        PowerOn([Power-on]) -- initialized --> Ready([Ready])
+        Ready <-- "light present / light lost" --> Tracking([Tracking])
+        Tracking -- stall --> Fault([Fault])
+    end
+    Operating -- e-stop pressed --> EStop([E-stop])
+    EStop -- reset --> PowerOn
 ```
 
 ### Demonstration setup (design aid only)

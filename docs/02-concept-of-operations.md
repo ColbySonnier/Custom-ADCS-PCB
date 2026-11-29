@@ -91,25 +91,22 @@ The tracker operates in five modes. Table 6-1 defines each mode, and Figure 6-1 
 
 Light is present when the brighter photoresistor reading exceeds the light-present threshold, which is set above the room-light level read at power-on. Light is lost when both readings fall below that threshold. The deadband is the range of reading difference within which the head is considered pointed at the light and the motor is stopped.
 
-At the travel limit of ±90° from zero, the tracker remains in Tracking. It does not drive further outward, but it continues to drive back toward zero when the light moves that way. Removing power ends every mode; this is not drawn in Figure 6-1.
+At the travel limit of ±90° from zero, the tracker remains in Tracking. It does not drive further outward, but it continues to drive back toward zero when the light moves that way. Removing power ends every mode.
+
+Figure 6-1 groups Power-on, Ready, Tracking, and Fault as Operating so that the figure remains legible. The e-stop transition drawn from Operating applies to each of these four modes, and pressing reset in any mode returns the tracker to Power-on. A stall is the absence of an encoder pulse for 200 ms while the motor is driven. Removal of power is not drawn.
 
 *Figure 6-1. Operating modes*
 
 ```mermaid
-stateDiagram-v2
-    [*] --> PowerOn : power applied
-    PowerOn --> Ready : init done, zero and threshold set
-    Ready --> Tracking : light present
-    Tracking --> Ready : light lost
-    Tracking --> Fault : no encoder pulse for 200 ms while driving
-    Ready --> EStop : e-stop pressed
-    Tracking --> EStop : e-stop pressed
-    Fault --> EStop : e-stop pressed
-    PowerOn --> EStop : e-stop pressed
-    Fault --> PowerOn : reset
-    EStop --> PowerOn : reset
-    Ready --> PowerOn : reset
-    Tracking --> PowerOn : reset
+flowchart TD
+    Start(( )) -- power applied --> PowerOn
+    subgraph Operating["Operating"]
+        PowerOn([Power-on]) -- initialized --> Ready([Ready])
+        Ready <-- "light present / light lost" --> Tracking([Tracking])
+        Tracking -- stall --> Fault([Fault])
+    end
+    Operating -- e-stop pressed --> EStop([E-stop])
+    EStop -- reset --> PowerOn
 ```
 
 ## 7 Nominal Scenario: The Demonstration
