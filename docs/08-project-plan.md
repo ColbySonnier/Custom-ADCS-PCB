@@ -41,14 +41,14 @@ The mission timeline is the overall schedule for planning, building, deployment,
 | Planning | P0 (concept prototype), P1, P2, and P3 (design) |
 | Building | P3 (board order), fabrication wait, P4, and P5 |
 | Deployment | P6 (mounting on the platform) |
-| Operations | P6 (outdoor tracking test) |
+| Operations | Classroom demonstration, 15 April 2027 |
 | Replacement and end-of-life | Not applicable. Lessons for a second board revision are recorded in Document 7. |
 
 ## 4 Project Phases and Gates
 
 ### 4.1 Phase Definitions
 
-The project is divided into seven phases, P0 through P6, and a fabrication wait between P3 and P4. Each phase ends at a gate. Table 4-1 defines each phase, its planned window, and the exit criteria of its gate.
+The project is divided into seven phases, P0 through P6, a fabrication wait between P3 and P4, and a closing demonstration. Each phase ends at a gate. Table 4-1 defines each phase, its planned window, and the exit criteria of its gate.
 
 *Table 4-1. Phases and gates*
 
@@ -61,7 +61,8 @@ The project is divided into seven phases, P0 through P6, and a fabrication wait 
 | Fabrication wait | 1–19 Mar | M1, 13 Mar | Verification plan (Document 7) written. Mechanical platform built. |
 | P4 Receipt and inspection | 20–21 Mar | G4, 21 Mar | Assembled board inspected. Hand-soldered connectors fitted. 5 V rail clean under load. |
 | P5 Bring-up | 27 Mar–4 Apr | G5, 4 Apr | Each peripheral verified independently on the board. Breadboard flight program behaves identically on the board. Any faults reworked. |
-| P6 Integration and test | 10–11 Apr | G6, 11 Apr | Tracker on its platform meets the O1 measure of effectiveness [R3]. Test report entered in Document 7. |
+| P6 Integration and rehearsal | 10–11 Apr | G6, 11 Apr | Full dress rehearsal: the tracker on its platform, in a darkened room, meets the O1 measure of effectiveness [R3]. Test report entered in Document 7. |
+| Demonstration | 15 Apr | C2, 15 Apr | Tracker demonstrated to the EECE 340 instructor in a darkened classroom. |
 
 Quantitative thresholds for gate criteria, such as a clean supply rail, are established in the Requirements and Traceability Matrix (Document 3).
 
@@ -98,7 +99,7 @@ The academic calendar events in Table 5-1 bound the schedule.
 | Spring 2027 classes begin | 13 Jan 2027 | [R5] |
 | Mardi Gras holiday | 8–10 Feb 2027 | [R5] |
 | Easter and spring break | 26 Mar–4 Apr 2027 | [R5] |
-| Project completion (C2) | 15 Apr 2027 | Document 1, C2 |
+| Classroom demonstration and project completion (C2) | 15 Apr 2027 | Customer; Document 1, C2 |
 
 ### 5.2 Capacity
 
@@ -113,7 +114,7 @@ Project work is performed on weekends. The developer is available for 7 hours pe
 | 16 Jan–11 Apr 2027 | 13 | 5 | 65 |
 | Total | 19 | | 100 |
 
-Weekday availability during spring break (29 March–2 April 2027) and from 12 to 15 April 2027 is held as a reserve. It is not included in the planned capacity and is used only to recover a schedule slip or to repeat the outdoor test if weather prevents it on 10–11 April.
+Weekday availability during spring break (29 March–2 April 2027) and from 12 to 14 April 2027 is held as a reserve and is not included in the planned capacity. The spring-break reserve is used only to recover a schedule slip. The 12–14 April reserve is used to correct faults found at the G6 dress rehearsal, before the demonstration on 15 April.
 
 ### 5.3 Project Schedule
 
@@ -167,11 +168,11 @@ gantt
     Bring-up and rework                :crit, p5, 2027-03-27, 2027-04-04
     G5                                 :milestone, g5, 2027-04-04, 0d
 
-    section P6 Integration and test
-    Outdoor tracking test and report   :crit, p6, 2027-04-10, 2027-04-11
+    section P6 Integration and rehearsal
+    Dress rehearsal and test report    :crit, p6, 2027-04-10, 2027-04-11
     G6                                 :milestone, g6, 2027-04-11, 0d
-    Weather fallback reserve           :p6b, 2027-04-12, 2027-04-15
-    C2 project complete                :crit, milestone, c2, 2027-04-15, 0d
+    Rehearsal fix-up reserve           :p6b, 2027-04-12, 2027-04-14
+    Classroom demonstration (C2)       :crit, milestone, c2, 2027-04-15, 0d
 ```
 
 The board order on 28 February 2027 allows three weeks for fabrication, factory assembly, and shipping before receipt on 20 March. A slip at G3 therefore moves every later gate and is tracked as risk RSK-06.
@@ -191,10 +192,10 @@ Table 6-1 allocates the planned capacity of Table 5-2 to the project phases. Pla
 | Fabrication wait | 10 | 8 | 2 |
 | P4 Receipt and inspection | 5 | 3 | 2 |
 | P5 Bring-up | 10 | 10 | 0 |
-| P6 Integration and test | 5 | 5 | 0 |
+| P6 Integration and rehearsal | 5 | 5 | 0 |
 | Total | 100 | 83 | 17 |
 
-Margin is concentrated in the early phases, and P5 and P6 have none of their own. Under the gate rules of Section 4.2, margin not used early is carried forward to these phases. The weekday reserve of Section 5.2 provides further protection.
+The demonstration takes place in class time and is outside the planned capacity. Margin is concentrated in the early phases, and P5 and P6 have none of their own. Under the gate rules of Section 4.2, margin not used early is carried forward to these phases. The weekday reserve of Section 5.2 provides further protection.
 
 ## 7 Cost Budget
 
@@ -218,7 +219,7 @@ No allocation is made for a board respin, which falls outside the scope of this 
 
 ### 8.1 Method
 
-Each risk is assessed for likelihood (L) and consequence (C) on the five-point scales of Table 8-1. The risk score is the product L × C. A score of 12 or more is high, 6 to 11 is medium, and 5 or less is low. Risks are reassessed at every gate.
+Each risk is assessed for likelihood (L) and consequence (C) on the five-point scales of Table 8-1. The risk score is the product L × C. A score of 12 or more is high, 6 to 11 is medium, and 5 or less is low. Risks are reassessed at every gate. A closed risk remains in the register with its closure date, so that identifiers are not reused.
 
 *Table 8-1. Likelihood and consequence scales*
 
@@ -252,7 +253,9 @@ Table 8-2 lists the identified risks in order of identifier.
 | RSK-12 | A part is out of stock at the assembly service | 3 | 3 | 9 | Confirm stock at G1 and again at order; select parts with alternates |
 | RSK-13 | Errors in the assembly files, such as part rotation or wrong part numbers | 3 | 4 | 12 | Check the assembly service's placement preview before ordering |
 | RSK-14 | Breadboard parts arrive too late for G0 | 2 | 3 | 6 | Order by 6 December |
-| RSK-15 | Weather prevents the outdoor test on 10–11 April | 3 | 3 | 9 | Repeat the test on the weekday reserve, 12–15 April |
+| RSK-15 | Weather prevents the outdoor test on 10–11 April | 3 | 3 | 9 | Closed 29 Nov 2026: outdoor test removed from the mission |
+| RSK-16 | Room too bright for the sensors to distinguish the flashlight from ambient light | 3 | 3 | 9 | Shade wall between the photoresistors; light-present threshold set automatically at power-on from the room-light reading, with the margin fixed in Document 3 and checked at rehearsal; rehearse with room lights off and a projector screen on |
+| RSK-17 | Tracker fails during the demonstration, with no later date available | 2 | 5 | 10 | Dress rehearsal at G6; fault-correction reserve 12–14 April; spare wall adapter; breadboard with 4 × AA batteries as a last-resort backup, which shows the concept but does not meet O1 |
 
 The high risks are RSK-04, RSK-06, RSK-07, RSK-09, and RSK-13.
 
@@ -271,7 +274,7 @@ Table 9-1 schedules the completion of each project document against the gates of
 | 5 | System Design and Interface Control | G2, 7 Feb 2027 |
 | 6 | Attitude Determination and Control Design and Budgets | G2, 7 Feb 2027 |
 | 7 | Verification Plan and Test Report | Plan at M1, 13 Mar 2027; test report at G6, 11 Apr 2027 |
-| 8 | Project Plan and Risk Register (this document) | Complete, 28 Nov 2026; updated at every gate |
+| 8 | Project Plan and Risk Register (this document) | Complete, 28 Nov 2026; revised 29 Nov 2026 for the demonstration mission; updated at every gate |
 
 ## 10 Plan Maintenance
 
