@@ -48,7 +48,7 @@ The mission timeline is the overall schedule for planning, building, deployment,
 
 ### 4.1 Phase Definitions
 
-The project is divided into seven phases, P0 through P6, a fabrication wait between P3 and P4, and a closing demonstration. Each phase ends at a gate. Table 4-1 defines each phase, its planned window, and the exit criteria of its gate.
+The project is divided into seven phases, P0 through P6, a fabrication wait between P3 and P4, and a closing demonstration. Each phase ends at a gate, and the demonstration closes constraint C2. Table 4-1 defines each phase, its planned window, and the exit criteria of its gate.
 
 *Table 4-1. Phases and gates*
 
@@ -62,7 +62,7 @@ The project is divided into seven phases, P0 through P6, a fabrication wait betw
 | P4 Receipt and inspection | 20–21 Mar | G4, 21 Mar | Assembled board inspected. Hand-soldered connectors fitted. 5 V rail clean under load. |
 | P5 Bring-up | 27 Mar–4 Apr | G5, 4 Apr | Each peripheral verified independently on the board. Breadboard flight program behaves identically on the board. Any faults reworked. |
 | P6 Integration and rehearsal | 10–11 Apr | G6, 11 Apr | Full dress rehearsal: the tracker on its platform, in a darkened room, meets the O1 measure of effectiveness [R3]. Test report entered in Document 7. |
-| Demonstration | 15 Apr | C2, 15 Apr | Tracker demonstrated to the EECE 340 instructor in a darkened classroom. |
+| Demonstration | 15 Apr | Closes C2, 15 Apr | Tracker demonstrated to the EECE 340 instructor in a darkened classroom. |
 
 Quantitative thresholds for gate criteria, such as a clean supply rail, are established in the Requirements and Traceability Matrix (Document 3).
 
@@ -306,4 +306,4 @@ This plan is reviewed at every gate. At each review, the schedule is updated wit
 | Margin | Planned capacity or budget held in reserve against overruns. |
 | Rework | Correction of a fault on an existing board by modification, such as wire additions or trace cuts. |
 | Respin | Fabrication of a revised board design. |
-| Weekday reserve | Weekday availability held outside the planned capacity for schedule recovery. |
+| Weekday reserve | Weekday availability held outside the planned capacity for schedule recovery and for correcting faults found at the G6 dress rehearsal. |
